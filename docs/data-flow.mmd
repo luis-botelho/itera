@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph MVP["MVP atual"]
+        A["Formulário React"] --> B["React Hook Form + Zod"]
+        B --> C["Estado local"]
+        C --> D["Mock Route Repository"]
+        D --> E["Recommendation Cards"]
+    end
+
+    subgraph FUTURO["Arquitetura futura"]
+        F["Web React"] -->|"HTTPS / JSON"| G["API Fastify"]
+        G --> H["Recommendation Service"]
+        H --> I["Domain Rules Engine"]
+        H --> J["Prisma"]
+        J --> K[("PostgreSQL")]
+        I --> L["Explicação da rota"]
+        L --> G
+    end

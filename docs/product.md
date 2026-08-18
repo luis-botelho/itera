@@ -1,27 +1,56 @@
-# Produto
+# Produto Itera
 
-## Visao
+## Visão
 
-Itera e um companion de progressao para MMORPGs que ajuda jogadores a decidir o proximo passo a partir do personagem, objetivo, level, vocacao, acesso e tolerancia a risco.
+Itera é um companion de progressão para MMORPGs. Ele ajuda jogadores a transformar contexto de personagem, objetivo e tolerância a risco em uma sequência clara de decisões.
 
 ## Problema
 
-Guias isolados dizem o que existe, mas raramente explicam qual opcao faz sentido agora. O Itera organiza alternativas, explicita requisitos e mostra por que cada caminho combina com o momento do jogador.
+Jogadores encontram guias, vídeos, planilhas e opiniões isoladas, mas precisam combinar manualmente level, vocação, conta, acesso, supplies, risco e objetivo. A consequência é indecisão ou escolha de rotas incompatíveis com o momento atual.
 
-## Modulos
+O Itera organiza essas variáveis e apresenta alternativas explicadas. Ele orienta decisões, mas não executa ações pelo jogador.
 
-- **Itera Path:** jornada personalizada e proximos objetivos.
-- **Itera Routes:** comparacao de hunts, tasks e rotas.
-- **Itera Chronicle:** historico de sessoes e evolucao.
-- **Itera Guild:** comunidade, avaliacoes e party.
-- **Itera Lore:** contexto de quests, cidades e historias.
-- **Itera Companion:** conversa apoiada por dados curados.
+## Princípios
 
-## MVP
+- Recomendações devem explicar seus critérios.
+- Requisitos e riscos devem aparecer antes da escolha.
+- A progressão deve ser organizada em próximos marcos alcançáveis.
+- Dados curados e regras auditáveis vêm antes de IA generativa.
+- O produto não lê memória, controla clientes ou automatiza gameplay.
 
-O MVP valida a jornada principal do Itera Path: informar um perfil, selecionar um objetivo, receber alternativas compativeis e entender a justificativa de cada uma. A entrega inicial usa tres recomendacoes mockadas para testar interface, linguagem e compreensao.
+## Módulos planejados
+
+- **Itera Path:** jornada personalizada e próximos objetivos.
+- **Itera Routes:** comparação de hunts, tasks e rotas.
+- **Itera Chronicle:** histórico de sessões, resultados e evolução.
+- **Itera Guild:** comunidade, avaliações e formação de party.
+- **Itera Lore:** contexto de quests, cidades e histórias.
+- **Itera Companion:** conversa apoiada por dados curados e decisões explicáveis.
+
+## MVP atual
+
+O MVP valida o núcleo do Itera Path:
+
+1. informar o perfil do personagem;
+2. escolher um objetivo;
+3. gerar um caminho;
+4. comparar três rotas e entender as justificativas.
+
+As três rotas são mockadas. Essa escolha permite validar hierarquia da informação, linguagem e confiança antes de investir em infraestrutura.
 
 ## Fora do MVP
 
-Backend, banco de dados, login, integracao com clientes de jogos, automacao, leitura de memoria, controle do personagem, IA real, comunidade, pagamentos e aplicativo desktop nao fazem parte do MVP atual.
+- escolha e acompanhamento persistente de uma rota;
+- registro de sessões e atualização automática de marcos;
+- catálogo abrangente de conteúdo;
+- API, banco e autenticação;
+- recomendações personalizadas por um motor real;
+- IA explicativa;
+- recursos sociais e formação de party;
+- integrações com clientes de jogos;
+- automação, leitura de memória ou controle do personagem.
+
+## Critério de evolução
+
+A próxima fase deve começar quando testes com jogadores mostrarem que o fluxo de comparação é compreensível e útil. A partir daí, regras reais e modelos de dados podem substituir os mocks de forma incremental.
 
