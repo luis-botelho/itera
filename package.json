@@ -1,0 +1,12 @@
+{
+  "name": "itera",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "pnpm --filter @itera/web dev",
+    "build": "pnpm --filter @itera/web build",
+    "lint": "pnpm --filter @itera/web lint"
+  }
+}
+

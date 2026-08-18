@@ -1,0 +1,9 @@
+@use './tokens' as *;
+
+@mixin panel {
+  border: 1px solid $border;
+  border-radius: 6px;
+  background: rgba($surface, 0.94);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+

@@ -1,0 +1,79 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.character-form {
+  @include panel;
+  padding: 28px;
+
+  &__heading {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+
+    > span {
+      color: $gold;
+      font: 700 0.72rem/1.5 monospace;
+    }
+
+    h2 { font-size: 1.15rem; }
+    p { margin-top: 5px; color: $muted; font-size: 0.85rem; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  label {
+    display: grid;
+    gap: 8px;
+    color: $muted;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid $border;
+    border-radius: 4px;
+    padding: 0 12px;
+    background: $bg;
+    color: $text;
+    font: inherit;
+  }
+
+  input:focus,
+  select:focus {
+    outline: 2px solid $green;
+    outline-offset: 2px;
+  }
+
+  small { color: $danger; font-weight: 400; }
+
+  button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 24px;
+    border: 1px solid $gold;
+    border-radius: 4px;
+    background: $gold;
+    color: $bg;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease;
+
+    &:hover { background: #edc87d; transform: translateY(-1px); }
+    &:focus-visible { outline: 3px solid $text; outline-offset: 3px; }
+    &:disabled { opacity: 0.65; cursor: wait; }
+  }
+
+  @media (max-width: 620px) {
+    padding: 22px;
+    &__grid { grid-template-columns: 1fr; }
+  }
+}
+

@@ -1,0 +1,43 @@
+@use '../../styles/tokens' as *;
+
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    color: $muted;
+    font-size: 0.72rem;
+    text-align: center;
+
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 13px;
+      left: calc(50% + 18px);
+      width: calc(100% - 36px);
+      height: 1px;
+      background: $border;
+    }
+  }
+
+  span {
+    z-index: 1;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border: 1px solid $green;
+    border-radius: 50%;
+    background: $surface;
+    color: $green;
+    font-size: 0.68rem;
+  }
+}
+

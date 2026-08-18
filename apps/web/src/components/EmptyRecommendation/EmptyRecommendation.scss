@@ -1,0 +1,30 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.empty-recommendation {
+  @include panel;
+  min-height: 100%;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &__marker {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 28px;
+    place-items: center;
+    border: 1px solid $border;
+    border-radius: 50%;
+    color: $gold;
+    font-size: 1.5rem;
+  }
+
+  &__eyebrow { color: $green !important; font-size: 0.7rem !important; font-weight: 800; }
+  h2 { max-width: 440px; margin-top: 12px; font: 600 1.65rem/1.25 Georgia, serif; }
+  > p { max-width: 480px; margin-top: 15px; color: $muted; line-height: 1.7; font-size: 0.9rem; }
+  .progress-steps { margin-top: 40px; }
+  small { margin-top: 32px; color: $muted; line-height: 1.5; }
+}
+

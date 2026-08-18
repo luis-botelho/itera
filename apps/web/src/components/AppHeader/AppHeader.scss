@@ -1,0 +1,38 @@
+@use '../../styles/tokens' as *;
+
+.app-header {
+  border-bottom: 1px solid rgba($border, 0.72);
+  background: rgba($bg, 0.74);
+  backdrop-filter: blur(12px);
+
+  &__inner {
+    width: min(1160px, calc(100% - 40px));
+    min-height: 78px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  &__brand {
+    color: $gold;
+    font: 700 1.35rem/1 Georgia, serif;
+    letter-spacing: 0.16em;
+  }
+
+  &__subtitle {
+    margin-top: 7px;
+    color: $muted;
+    font-size: 0.75rem;
+  }
+
+  &__module {
+    border: 1px solid $border;
+    padding: 7px 10px;
+    color: $green;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+}
+

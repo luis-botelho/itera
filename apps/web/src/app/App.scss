@@ -1,0 +1,14 @@
+@use '../styles/tokens' as *;
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba($bg, 0.78), rgba($bg, 0.94)),
+    url('/map-texture.png') center top / 1600px auto no-repeat,
+    $bg;
+}
+
