@@ -2,7 +2,7 @@
 
 Companion web de progressão para MMORPGs que ajuda o jogador a decidir seu próximo passo com base no personagem, objetivo, level, vocação, acesso e risco.
 
-> Status: fundação do MVP web. As recomendações atuais são mockadas e baseadas em regras de compatibilidade, sem IA real.
+> Status: MVP web com Path Engine determinístico local. As recomendações usam um catálogo pequeno e regras auditáveis, sem backend ou IA.
 
 ## Visão do produto
 
@@ -16,8 +16,10 @@ O produto não automatiza ações, não lê memória, não controla o cliente do
 - Escolha de objetivo entre XP, lucro, tasks, bestiário e exploração.
 - Validação inline com React Hook Form e Zod.
 - Estado inicial que explica como a recomendação será construída.
-- Três rotas mockadas com foco, risco, requisitos, próximo marco e justificativa.
-- Destaque para a melhor escolha do momento.
+- Filtro de elegibilidade por level, vocação, conta e estilo de jogo.
+- Ranking determinístico por objetivo, faixa de level e preferência de estilo.
+- Até três rotas compatíveis com foco, risco, requisitos, próximo marco e razões do ranking.
+- Destaque calculado para a melhor escolha do momento.
 - Resumo do perfil usado na recomendação.
 - Interface responsiva com navegação por teclado e foco visível.
 
@@ -41,8 +43,10 @@ Ficam fora deste MVP:
 flowchart LR
     A["React + TypeScript"] --> B["React Hook Form + Zod"]
     B --> C["Estado local"]
-    C --> D["Repositório de rotas mockadas"]
-    D --> E["Cards de recomendação"]
+    C --> D["Route Repository local"]
+    D --> E["Path Engine"]
+    E --> F["Eligibility + Score"]
+    F --> G["Recommendation Cards"]
 ```
 
 A web atual utiliza React, TypeScript estrito, Vite e Sass. O repositório é um monorepo `pnpm workspaces`, sem Turborepo enquanto há poucos projetos e nenhuma necessidade real de cache distribuído ou pipeline complexo.
@@ -64,8 +68,8 @@ Esta entrega termina em **Comparar três rotas**. O fluxo completo está em [doc
 No MVP, os dados permanecem inteiramente no navegador:
 
 ```text
-Formulário React → React Hook Form + Zod → Estado local
-→ Mock Route Repository → Recommendation Cards
+Character Form → CharacterProfile → Route Repository
+→ Eligibility → Score → Recommendation[] → Recommendation Cards
 ```
 
 O fluxo atual e o desenho futuro com API e banco estão em [docs/data-flow.mmd](./docs/data-flow.mmd).
@@ -81,7 +85,9 @@ itera/
 │   │   │   ├── app/
 │   │   │   ├── components/
 │   │   │   ├── data/
-│   │   │   ├── domain/
+│   │   │   │   ├── routeRepository.ts
+│   │   │   │   └── routes.ts
+│   │   │   ├── domain/         # tipos, regras e testes do Path Engine
 │   │   │   ├── pages/
 │   │   │   └── styles/
 │   │   ├── .dockerignore
@@ -156,6 +162,7 @@ Comandos de qualidade:
 ```bash
 pnpm lint
 pnpm build
+pnpm test
 ```
 
 ## Decisões técnicas
@@ -199,23 +206,25 @@ O Compose padroniza a execução local do frontend sem substituir o fluxo manual
 ```bash
 pnpm lint
 pnpm build
+pnpm test
 docker compose config
 ```
 
-Também foram inspecionados manualmente o estado inicial em desktop e mobile, a responsividade do formulário e a renderização da textura visual. Ainda não existe suíte automatizada de componentes ou fluxo ponta a ponta.
+A suíte Vitest cobre elegibilidade, ranking por objetivo e a regressão do perfil padrão. Também foram inspecionados manualmente o estado inicial em desktop e mobile, a responsividade do formulário e a renderização da textura visual. Ainda não existe suíte automatizada de componentes ou fluxo ponta a ponta.
 
 ## Limitações conhecidas
 
-- Recomendações fixas, ainda sem filtragem real pelo perfil.
+- Catálogo local pequeno, com metadados curados apenas para validar o motor.
+- Perfil preenchido manualmente, sem normalização por uma fonte externa.
 - Estado mantido somente em memória e perdido ao recarregar.
 - Nenhuma ação de escolher rota ou registrar sessão foi implementada.
 - Sem backend, banco, conta de usuário ou sincronização entre dispositivos.
 - Sem testes automatizados de componentes e navegador.
-- O conteúdo mockado cobre apenas uma amostra inicial de progressão.
+- O score inicial usa poucos critérios e ainda não considera acesso confirmado, supplies ou tolerância de risco do jogador.
 
 ## Roadmap
 
-- Extrair regras de recomendação para `packages/domain`.
+- Expandir o catálogo curado e validar os pesos do Path Engine com jogadores.
 - Implementar API com Fastify + Zod.
 - Adicionar PostgreSQL + Prisma ao ambiente e ao Compose.
 - Definir e implementar autenticação.
@@ -231,4 +240,3 @@ Também foram inspecionados manualmente o estado inicial em desktop e mobile, a 
 - [User Flow](./docs/user-flow.mmd)
 - [Data Flow](./docs/data-flow.mmd)
 - [Decisão 001: web first](./docs/decisions/001-web-first.md)
-

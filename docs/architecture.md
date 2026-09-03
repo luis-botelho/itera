@@ -15,7 +15,7 @@ A arquitetura atual entrega uma vertical web completa com o menor número de cam
 - React Router DOM para a rota `/` e evolução de navegação;
 - React Hook Form + Zod para estado e validação do formulário.
 
-Os componentes recebem dados tipados e não conhecem infraestrutura futura. Os mocks vivem em `src/data`, enquanto os tipos de negócio locais ficam em `src/domain`.
+Os componentes recebem dados tipados e não conhecem a origem do catálogo. `src/data` contém as rotas candidatas e uma implementação local de `RouteRepository`; `src/domain` contém tipos, elegibilidade, score, recomendação e testes puros.
 
 ## Monorepo
 
@@ -35,14 +35,20 @@ Formulário React
     ↓
 React Hook Form + Zod
     ↓
-Estado local da página
+CharacterProfile
     ↓
-Mock Route Repository
+Route Repository local
     ↓
-Recommendation Cards
+Path Engine
+    ├── Eligibility Rules
+    └── Deterministic Score
+    ↓
+Recommendation[]
+    ↓
+PathPage → Recommendation Cards
 ```
 
-Não há chamadas de rede, persistência ou IA no MVP atual.
+Elegibilidade considera level, vocação, tipo de conta e estilo. O ranking atribui pesos explícitos à correspondência de objetivo, adequação de level e preferência de estilo. Cada resultado inclui score, posição e razões legíveis. Não há chamadas de rede, persistência ou IA no MVP atual.
 
 ## Arquitetura futura
 
@@ -64,7 +70,17 @@ A autenticação será avaliada entre Supabase Auth e Clerk. A decisão permanec
 
 O primeiro motor real será composto por regras TypeScript determinísticas, auditáveis e testáveis. Ele deverá retornar tanto a compatibilidade quanto os motivos usados na decisão.
 
+Essa primeira implementação já estabelece o contrato do motor e uma implementação local de `RouteRepository`. Uma futura implementação sobre API/PostgreSQL poderá substituir o catálogo sem levar regras para os componentes React.
+
 Uma camada posterior poderá usar RAG sobre conteúdo curado para contextualizar e explicar rotas. Não haverá fine-tuning no início, e a IA não substituirá as regras de segurança, acesso e compatibilidade.
+
+## Segurança do produto
+
+> O Itera observa, organiza, recomenda, explica e conecta. Nunca joga pelo usuário.
+
+Leitura de memória, DLL injection, interceptação ou decriptação de tráfego, automação de teclado ou mouse, macros, bots, bypass de anti-cheat e ações automáticas dentro do Tibia não pertencem à arquitetura.
+
+TibiaData, normalização de personagem, fontes externas de conhecimento e um companion desktop com Tauri são possibilidades futuras, não integrações presentes.
 
 ## Docker
 

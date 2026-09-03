@@ -41,6 +41,15 @@
   &__results > .progress-steps { max-width: 720px; margin: 36px auto 0; }
   &__method { margin-top: 28px; color: $muted; font-size: 0.76rem; text-align: center; }
   &__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  &__no-results {
+    max-width: 620px;
+    margin: 28px auto 0;
+    border: 1px solid $border;
+    padding: 24px;
+    color: $muted;
+    line-height: 1.6;
+    text-align: center;
+  }
 
   &__footer {
     width: min(1160px, calc(100% - 40px));
@@ -64,4 +73,3 @@
     &__results { padding-top: 72px; }
   }
 }
-

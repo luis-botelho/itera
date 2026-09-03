@@ -4,16 +4,24 @@ import { CharacterForm } from '../../components/CharacterForm/CharacterForm';
 import { EmptyRecommendation } from '../../components/EmptyRecommendation/EmptyRecommendation';
 import { ProgressSteps } from '../../components/ProgressSteps/ProgressSteps';
 import { RecommendationCard } from '../../components/RecommendationCard/RecommendationCard';
-import { mockRecommendations } from '../../data/mockRoutes';
+import { localRouteRepository } from '../../data/routeRepository';
 import type { CharacterProfile } from '../../domain/character';
+import { recommendRoutes } from '../../domain/pathEngine';
+import type { Recommendation } from '../../domain/recommendation';
 import './PathPage.scss';
 
+interface PathResult {
+  profile: CharacterProfile;
+  recommendations: Recommendation[];
+}
+
 export function PathPage() {
-  const [profile, setProfile] = useState<CharacterProfile | null>(null);
+  const [result, setResult] = useState<PathResult | null>(null);
   const resultsRef = useRef<HTMLElement>(null);
 
   const handleSubmit = (nextProfile: CharacterProfile) => {
-    setProfile(nextProfile);
+    const recommendations = recommendRoutes(nextProfile, localRouteRepository.getAll());
+    setResult({ profile: nextProfile, recommendations });
     window.setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
   };
 
@@ -32,7 +40,7 @@ export function PathPage() {
           <EmptyRecommendation />
         </section>
 
-        {profile && (
+        {result && (
           <section className="path-page__results" ref={resultsRef} tabIndex={-1}>
             <div className="path-page__results-header">
               <div>
@@ -40,17 +48,26 @@ export function PathPage() {
                 <h2>Seu caminho recomendado</h2>
               </div>
               <p className="path-page__profile">
-                <strong>{profile.name}</strong> · {profile.world} · {profile.vocation} · Level {profile.level}<br />
-                {profile.accountType} · {profile.playStyle} · Objetivo: <strong>{profile.goal}</strong>
+                <strong>{result.profile.name}</strong> · {result.profile.world} · {result.profile.vocation} · Level {result.profile.level}<br />
+                {result.profile.accountType} · {result.profile.playStyle} · Objetivo: <strong>{result.profile.goal}</strong>
               </p>
             </div>
             <ProgressSteps />
             <p className="path-page__method">Recomendacao baseada no seu perfil e em regras de compatibilidade.</p>
-            <div className="path-page__cards">
-              {mockRecommendations.map((recommendation, index) => (
-                <RecommendationCard key={recommendation.id} recommendation={recommendation} position={index + 1} />
-              ))}
-            </div>
+            {result.recommendations.length > 0 ? (
+              <div className="path-page__cards">
+                {result.recommendations.map((recommendation) => (
+                  <RecommendationCard
+                    key={recommendation.route.id}
+                    recommendation={recommendation}
+                  />
+                ))}
+              </div>
+            ) : (
+              <p className="path-page__no-results" role="status">
+                Nenhuma rota do catalogo atual e compativel com este perfil. Ajuste os dados para comparar outras opcoes.
+              </p>
+            )}
           </section>
         )}
       </main>
@@ -58,4 +75,3 @@ export function PathPage() {
     </div>
   );
 }
-
